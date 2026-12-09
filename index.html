@@ -79,7 +79,6 @@ h1,h2,h3{margin:0;line-height:1.2}
 .bar .wrap{display:flex;align-items:center;gap:16px;min-height:62px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .brand{font-weight:700;font-size:17px;letter-spacing:-.01em;line-height:1.25;display:flex;align-items:center;gap:10px}
 .brand small{display:block;font-size:12px;font-weight:500;color:var(--ink-2);letter-spacing:0}
-.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--pine);color:var(--pine-ink);display:grid;place-items:center;font-size:15px}
 .brand-logo{display:block;height:40px;aspect-ratio:306/112;background:var(--woori-logo) left center/contain no-repeat;flex:none}
 .brand-sub{display:block;font-size:12.5px;font-weight:700;color:var(--ink);padding-left:12px;border-left:1px solid var(--line);line-height:1.3;letter-spacing:0}
 .login .brand{flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;width:100%;margin-bottom:6px}
@@ -90,7 +89,6 @@ h1,h2,h3{margin:0;line-height:1.2}
 .loading{display:flex;flex-direction:column;align-items:center;gap:14px}
 .loading .woori-icon{animation:logoPulse 1.6s ease-in-out infinite}
 @keyframes logoPulse{0%,100%{opacity:.5;transform:scale(.97)}50%{opacity:1;transform:scale(1.02)}}
-@keyframes leafGrow{0%,100%{transform:scale(.86) rotate(-4deg);opacity:.55}50%{transform:scale(1.04) rotate(3deg);opacity:1}}
 @media (prefers-reduced-motion:reduce){.loading .woori-icon,.busy-bar .woori-icon{animation:none}}
 .bar-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .bar-right label{font-size:13px;color:var(--ink-2)}
@@ -221,12 +219,6 @@ dialog::backdrop{background:rgba(15,25,22,.45)}
 .role{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--pine-soft);color:var(--pine);white-space:nowrap}
 .role.user{background:var(--blue-soft);color:var(--blue)}
 .who{font-size:13px;color:var(--ink-2)}
-.acc-results{border:1px solid var(--line);border-radius:10px;margin-top:6px;overflow:hidden;background:var(--surface)}
-.acc-results:empty{display:none}
-.acc-results button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 12px;cursor:pointer}
-.acc-results button:last-child{border-bottom:0}
-.acc-results button:hover{background:var(--surface-2)}
-.acc-linked{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--pine-soft)}
 .help{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:20px;font-size:14px}
 .help h3{font-size:14px;margin-bottom:8px}
 .help ol{margin:0;padding-left:20px}
@@ -292,8 +284,6 @@ a.icon-btn{text-decoration:none;color:inherit;display:inline-block}
 .busy-bar{position:fixed;top:calc(74px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 18px rgba(10,25,20,.14);font-size:13px;font-weight:600;color:var(--ink-2)}
 .busy-bar[hidden]{display:none}
 .busy-bar .woori-icon{height:20px;animation:logoPulse 1.3s ease-in-out infinite}
-@keyframes busy{0%{transform:scaleX(.05)}50%{transform:scaleX(.7)}100%{transform:scaleX(1);opacity:0}}
-@media (prefers-reduced-motion:reduce){.busy-bar{animation:none}}
 /* ---- Animasi perpindahan menu ---- */
 .tab{transition:color .2s ease,background-color .2s ease;border-radius:8px 8px 0 0;position:relative}
 .tab:hover{color:var(--ink);background:var(--surface-2)}
@@ -410,9 +400,17 @@ button.tile:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(10,25,20
   .rt td .note-clamp{-webkit-line-clamp:unset;display:block}
   .rt tr td[colspan]{display:block}
 }
+/* ---- Impor karyawan ---- */
+.imp-prev{margin-top:10px;font-size:13.5px}
+.imp-sum{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.imp-prev details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px;background:var(--surface-2)}
+.imp-prev summary{cursor:pointer;font-weight:700}
+.imp-prev ul{margin:8px 0 2px;padding-left:18px;max-height:220px;overflow:auto}
+.imp-prev li{margin:2px 0}
 /* ---- Lampiran bukti ---- */
-.att-btn{border:0;background:none;cursor:pointer;font-size:15px;padding:0 2px;line-height:1;vertical-align:middle}
-.att-btn:hover{transform:scale(1.15)}
+.att-pill{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:3px 10px;border-radius:999px;border:1px solid var(--izin,#2F63C8);background:var(--izin-soft,#E4ECFB);color:var(--izin,#2F63C8);font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.att-pill:hover{background:var(--izin,#2F63C8);color:#fff}
+.att-cell .att-pill{margin-top:0}
 .att-prev{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .att-prev img{max-height:120px;max-width:200px;border-radius:10px;border:1px solid var(--line);object-fit:cover}
 a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
@@ -613,6 +611,9 @@ var KO = {
   "Lampiran bukti": "증빙 첨부", "Hapus lampiran": "첨부 삭제", "📎 Lihat lampiran tersimpan": "📎 저장된 첨부 보기", "Unduh": "다운로드",
   "Foto bukti kendala, misalnya kondisi lalu lintas atau surat dokter. Format JPG/PNG, otomatis diperkecil.": "교통 상황 사진이나 진단서 등 증빙 사진. JPG/PNG, 자동으로 축소됩니다.",
   "Periksa sebelum mengirim": "보내기 전에 확인", "Ya, kirim": "네, 보내기", "Ubah lagi": "다시 수정", "Batalkan pengajuan": "신청 취소", "Jumlah hari": "일수", "Menu": "메뉴",
+  "Bukti": "증빙", "📎 Lihat": "📎 보기", "📎 Lihat bukti": "📎 증빙 보기", "📎 Lihat foto bukti": "📎 증빙 사진 보기", "Pengajuan menunggu keputusan Anda": "결정을 기다리는 신청",
+  "Pengajuan dari email tidak ditemukan atau bukan wewenang akun ini.": "이메일의 신청을 찾을 수 없거나 이 계정의 권한이 아닙니다.",
+  "Impor dari Excel": "Excel에서 가져오기", "Impor data karyawan": "직원 데이터 가져오기", "↺ Urut jabatan": "↺ 직급순", "File Excel": "Excel 파일", "Data karyawan": "직원 데이터",
   /* tab */
   "Saldo karyawan": "직원 휴가 잔여", "Input cuti": "휴가 입력", "Ubah data cuti": "휴가 수정", "Riwayat cuti": "휴가 내역",
   "Laporan": "보고서", "Data karyawan": "직원 정보", "Hari libur": "공휴일",
@@ -874,7 +875,7 @@ var KIND_INFO={cuti:{icon:"🌴",title:"Cuti",sub:"Cuti tahunan, alasan penting,
 function kindSeg(kind,attr){return '<div class="kind-cards" role="group" aria-label="Jenis pengajuan">'+["cuti","izin"].map(function(k){var I=KIND_INFO[k];
   return '<button type="button" class="kind-card k-'+k+'" '+attr+'="'+k+'"'+(kind!=null?' aria-pressed="'+(kind===k)+'"':'')+'><span class="kc-ico" aria-hidden="true">'+I.icon+'</span><span class="kc-txt"><b>'+(kind==null?"Ajukan ":"")+I.title+'</b><span>'+I.sub+'</span></span></button>'}).join("")+'</div>'}
 var STATUS={approved:{label:"Disetujui",cls:"st-ok"},pending:{label:"Menunggu persetujuan",cls:"st-wait"},pending_mgr:{label:"Menunggu Manager",cls:"st-wait"},pending_dir:{label:"Menunggu Director",cls:"st-wait"},rejected:{label:"Ditolak",cls:"st-no"}};
-var CLIENT_VERSION="2026.11.08-6";   /* harus sama dengan APP_VERSION di Kode.gs */
+var CLIENT_VERSION="2026.12.08-2";   /* harus sama dengan APP_VERSION di Kode.gs */
 var ROLE={it:"Administrator / IT",hrd:"Admin HRD",payroll:"Admin Payroll",director:"Director",manager:"Manager",user:"Karyawan"};
 function isStaff(r){return r==="user"||r==="manager"}
 /* Label status: pengajuan manager yang sudah disetujui Director ditampilkan "Menunggu Admin HRD" */
@@ -931,7 +932,17 @@ function emp(id){return state.employees.find(function(e){return e.id===id})||(st
 function empName(id){var e=emp(id);return e?e.name:"(karyawan dihapus)"}
 function depts(){var d={};state.employees.forEach(function(e){if(e.dept)d[e.dept]=1});return Object.keys(d).sort()}
 function byName(a,b){return a.name.localeCompare(b.name,"id")}
-function activeEmployees(){return state.employees.filter(function(e){return e.active!==false}).sort(byName)}
+/* Urutan jabatan dalam divisi: Direktur, Manager, Ass. Manager, Supervisor, Senior, Staff, Magang (sama dengan Kode.gs) */
+function titleRank(t){t=String(t||"").toLowerCase();
+  if(/direktur|director|presiden|^ceo\b/.test(t)&&!/staf|driver|sekretaris|secretary/.test(t))return 0;
+  if(/magang|intern/.test(t))return 7;
+  if(/ass(\.|t\.?|istant)?\s*\.?\s*man|asmen/.test(t))return 2;
+  if(/manager|manajer/.test(t))return 1;
+  if(/supervisor|\bspv\b|koordinator|coordinator/.test(t))return 3;
+  if(/senior/.test(t))return 4;
+  return 5}
+function byPos(a,b){return titleRank(a.title)-titleRank(b.title)||byName(a,b)}
+function activeEmployees(){return state.employees.filter(function(e){return e.active!==false}).sort(byPos)}
 function canWrite(){return me&&(me.role==="it"||me.role==="hrd")}
 function hasSample(){return state.employees.some(function(e){return e.sample})||state.leaves.some(function(l){return l.sample})||state.holidays.some(function(h){return h.sample})}
 function userOfEmp(id){return state.users.find(function(u){return u.empId===id})||null}
@@ -958,7 +969,7 @@ function unpaidOf(e,year){
 function sisaClass(left){return left<=0?"out":left<=2?"low":"ok"}
 
 /* Urutan tabel */
-ui.sort={saldo:{key:"name",dir:"asc"},riwayat:{key:"start",dir:"desc"},karyawan:{key:"",dir:"asc"},libur:{key:"date",dir:"asc"},pengguna:{key:"role",dir:"asc"}};
+ui.sort={saldo:{key:"posisi",dir:"asc"},riwayat:{key:"start",dir:"desc"},karyawan:{key:"posisi",dir:"asc"},libur:{key:"date",dir:"asc"},pengguna:{key:"role",dir:"asc"}};
 function cmp(a,b){if(typeof a==="number"&&typeof b==="number")return a-b;return String(a==null?"":a).localeCompare(String(b==null?"":b),"id",{numeric:true,sensitivity:"base"})}
 function sortBy(rows,table,get,tie){var st=ui.sort[table];if(!st.key)return rows;var m=st.dir==="desc"?-1:1;return rows.slice().sort(function(a,b){return m*cmp(get(a,st.key),get(b,st.key))||cmp(tie(a),tie(b))})}
 function th(table,key,label,cls){
@@ -985,7 +996,14 @@ function call(fn){
 function apply(p){
   state.employees=p.employees||[];state.leaves=p.leaves||[];state.team=p.team||null;state.holidays=p.holidays||[];state.users=p.users||[];state.managerIds=p.managerIds||[];
   me=p.me;sheetUrl=p.sheetUrl||"";TODAY=p.today||TODAY;ui.serverVersion=p.version||"(lama)";
+  saveSnap(p);
 }
+/* Salinan data terakhir di tab ini (sessionStorage, hilang saat tab ditutup atau keluar):
+   saat halaman dimuat ulang, data langsung tampil lalu diperbarui dari server di latar belakang. */
+var SNAP_KEY="woori_snap",snapTimer=null;
+function saveSnap(p){if(!token||!p||!p.me)return;clearTimeout(snapTimer);snapTimer=setTimeout(function(){try{sessionStorage.setItem(SNAP_KEY,JSON.stringify({t:token,at:Date.now(),p:p}))}catch(e){try{sessionStorage.removeItem(SNAP_KEY)}catch(x){}}},300)}
+function loadSnap(){try{var o=JSON.parse(sessionStorage.getItem(SNAP_KEY)||"null");if(o&&o.t===token&&o.p&&Date.now()-o.at<12*3600e3)return o.p}catch(e){}return null}
+function dropSnap(){clearTimeout(snapTimer);try{sessionStorage.removeItem(SNAP_KEY)}catch(e){}}
 /* Perubahan langsung tampil (optimistis); server disinkronkan di latar belakang. Bila server menolak, data dimuat ulang. */
 var MUT_SEQ=0,MAIL_FNS={submitLeave:1,decideLeave:1};
 var OPTIMISTIC={
@@ -1028,7 +1046,7 @@ async function refresh(silent){
 function forceLogout(msg){
   ui.pay=null;ui.mySlips=undefined;ui.slipPrint=null;ui.module="cuti";ui.paySub="proses";ui.elevUntil=0;
   var apb=document.getElementById("alert-pop");if(apb)apb.remove();ui.alertSeen=0;
-  token=null;me=null;try{sessionStorage.removeItem(TOKEN_KEY)}catch(e){}
+  token=null;me=null;try{sessionStorage.removeItem(TOKEN_KEY)}catch(e){}dropSnap();
   forcedPw=false;if(dlg.open)dlg.close();renderLogin(msg||"");
 }
 
@@ -1079,7 +1097,7 @@ async function doLogin(){
     var res=await call("login",u,p);
     token=res.token;try{sessionStorage.setItem(TOKEN_KEY,token)}catch(e){}
     apply(res.data);ui.tab="saldo";ui.year=+todayIso().slice(0,4);render();
-    if(me.mustChange)openPassword(true);
+    if(me.mustChange)openPassword(true);else handleDeepLink();
   }catch(e){err.textContent=e.message;btn.disabled=false;btn.textContent="Masuk"}
 }
 async function doLogout(){
@@ -1166,6 +1184,29 @@ function fitMenu(){
   if(r.right>vw-8){m.style.left="auto";m.style.right="0"}
 }
 window.addEventListener("resize",function(){fitMenu()});
+/* ---- Link dari email (#req-ID): buka langsung detail pengajuan setelah login ---- */
+var DEEP_KEY="woori_deep_req";
+function captureDeepLink(){
+  var take=function(h){var m=String(h||"").match(/^#?req-(.+)$/);if(m){try{sessionStorage.setItem(DEEP_KEY,decodeURIComponent(m[1]))}catch(e){}}};
+  try{take(location.hash)}catch(e){}
+  try{if(window.google&&google.script&&google.script.url)google.script.url.getLocation(function(loc){take(loc&&loc.hash)})}catch(e){}
+}
+function handleDeepLink(){
+  var id=null;try{id=sessionStorage.getItem(DEEP_KEY)}catch(e){}
+  if(!id||!me)return;
+  try{sessionStorage.removeItem(DEEP_KEY)}catch(e){}
+  try{if(location.hash&&history.replaceState)history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  var l=state.leaves.concat(state.team?state.team.leaves:[]).find(function(x){return x.id===id});
+  if(!l){toast("Pengajuan dari email tidak ditemukan atau bukan wewenang akun ini.");return}
+  ui.year=+String(l.start).slice(0,4)||ui.year;
+  if(me.role==="manager"&&l.empId!==me.empId){ui.mgrTab="team";ui.teamView=l.status==="pending_mgr"?"need":"all"}
+  else if(me.role==="director")ui.dirView=l.status==="pending_dir"?"need":"all";
+  else if(me.role==="it"||me.role==="hrd"){ui.module="cuti";ui.tab="riwayat"}
+  ui.alertSeen=pendingForMe().length;var apop=document.getElementById("alert-pop");if(apop)apop.remove();   // pengingat tidak perlu: pengajuannya langsung dibuka
+  render();setTimeout(function(){var ap2=document.getElementById("alert-pop");if(ap2)ap2.remove();openTrack(id)},250);
+}
+captureDeepLink();
+window.addEventListener("hashchange",function(){captureDeepLink();handleDeepLink()});
 /* ---- Kunci menu Pengaturan: perlu password akun yang sedang login ---- */
 function unlocked(){return Date.now()<(ui.elevUntil||0)}
 function requireUnlock(next){
@@ -1364,9 +1405,6 @@ function stamp(ts,isoDate){
   if(ts){var d=new Date(ts);if(d.getHours()||d.getMinutes())return fDate(iso(d))+", "+fTime(ts);return fDate(iso(d))}
   return isoDate?fDate(isoDate):"";
 }
-function isManagerLeave(l){
-  return l.status==="pending_dir"||!!l.dirBy||me.role==="director"||(me.role==="manager"&&state.employees[0]&&state.employees[0].id===l.empId)||((state.managerIds||[]).indexOf(l.empId)>-1);
-}
 function trackSteps(l){
   var steps=[];
   steps.push({t:"Pengajuan dibuat",state:"done",w:stamp(l.createdAt,l.submitted)+(l.createdBy?" · oleh "+l.createdBy:""),n:l.note?"Alasan: "+l.note:""});
@@ -1403,18 +1441,21 @@ function trackSteps(l){
   steps.push(f);
   return steps;
 }
+function canDecide(l){return !!me&&((me.role==="manager"&&l.status==="pending_mgr")||(me.role==="director"&&l.status==="pending_dir")||((me.role==="it"||me.role==="hrd")&&l.status==="pending"))}
 function openTrack(id){
   var l=state.leaves.concat(state.team?state.team.leaves:[]).find(function(x){return x.id===id});if(!l)return;
   var steps=trackSteps(l),total=steps.length,doneN=steps.filter(function(x){return x.state==="done"||x.state==="rejected"}).length;
   var icon={done:"✓",current:"•",rejected:"✕",skipped:"–",upcoming:""};
-  dlg.innerHTML='<div class="dlg-head"><div><h2 id="dlg-title">Tracking pengajuan</h2><div class="s">'+esc(empName(l.empId))+' · '+esc(TYPES[l.type].label)+' · '+whenText(l)+' ('+fNum(l.days)+' hari)</div></div><button class="x" data-act="close" aria-label="Tutup">×</button></div>'+
+  var canDec=canDecide(l);
+  dlg.innerHTML='<div class="dlg-head"><div><h2 id="dlg-title">'+(canDec?"Pengajuan menunggu keputusan Anda":"Tracking pengajuan")+'</h2><div class="s">'+esc(empName(l.empId))+' · '+esc(TYPES[l.type].label)+' · '+whenText(l)+(isTime(l.type)?'':' ('+fNum(l.days)+' hari)')+'</div></div><button class="x" data-act="close" aria-label="Tutup">×</button></div>'+
   '<div class="dlg-body"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">'+chipL(l)+'<span class="trk-step">Tahap '+Math.min(doneN+(l.status==="approved"||l.status==="rejected"?0:1),total)+' dari '+total+'</span></div>'+
   '<ol class="track">'+steps.map(function(x,i){return '<li class="'+x.state+'"><span class="dot" aria-hidden="true">'+(icon[x.state]||(i+1))+'</span><div class="t">'+esc(x.t)+'</div>'+(x.w?'<div class="w">'+esc(x.w)+'</div>':'')+(x.n?'<div class="n">'+esc(x.n)+'</div>':'')+'</li>'}).join("")+'</ol>'+
-  '<div class="form-actions"><button class="btn" data-act="close">Tutup</button></div></div>';
+  (l.attach?'<div style="margin:12px 0 0"><button type="button" class="att-pill" data-attach="'+esc(l.id)+'">📎 Lihat foto bukti</button></div>':'')+
+  '<div class="form-actions"><button class="btn" data-act="close">Tutup</button>'+(canDec?'<button class="btn" data-decide="rejected" data-id="'+esc(l.id)+'">Tolak</button><button class="btn btn-primary" data-decide="approved" data-id="'+esc(l.id)+'">Setujui</button>':'')+'</div></div>';
   if(!dlg.open)dlg.showModal();
 }
 
-/* ================= Director: persetujuan tahap 1 untuk manager ================= */
+/* ================= Persetujuan Manager (tim) dan Director ================= */
 function approvalView(mode){
   var y=String(ui.year),isMgr=mode==="team",src=isMgr?(state.team?state.team.leaves:[]):state.leaves,stage=isMgr?"pending_mgr":"pending_dir";
   var all=src.filter(function(l){return String(l.start).slice(0,4)===y});
@@ -1457,7 +1498,7 @@ function viewSaldo(){
   var q=ui.q.toLowerCase(),shown=rows.filter(function(r){
     return (!ui.dept||r.e.dept===ui.dept)&&(!q||[r.e.name,r.e.empNo,r.e.title,r.e.dept].join(" ").toLowerCase().indexOf(q)>-1)&&(!ui.lowOnly||r.u.total>0);
   });
-  shown=sortBy(shown,"saldo",function(r,k){return k==="name"?r.e.name:k==="dept"?(r.e.dept||""):k==="quota"?r.b.quota:k==="used"?r.b.used+r.b.opening:k==="pending"?r.b.pending:k==="unpaid"?r.u.total:r.b.left},function(r){return r.e.name});
+  shown=sortBy(shown,"saldo",function(r,k){return k==="posisi"?titleRank(r.e.title):k==="name"?r.e.name:k==="dept"?(r.e.dept||""):k==="quota"?r.b.quota:k==="used"?r.b.used+r.b.opening:k==="pending"?r.b.pending:k==="unpaid"?r.u.total:r.b.left},function(r){return r.e.name});
   return '<div class="page-head"><div><h1>Saldo cuti tahunan '+y+'</h1><p>Dihitung otomatis dari kuota dikurangi cuti yang disetujui dan yang masih menunggu persetujuan.</p></div>'+
     '<div class="row-btns"><button class="btn btn-primary" data-act="new-leave">＋ Ajukan cuti</button><button class="btn btn-izin" data-act="new-izin">＋ Ajukan izin</button></div></div>'+
     '<div class="tiles">'+
@@ -1502,8 +1543,9 @@ function grpBody(key,items,deptFn,rowFn,cols,metaFn,searching){
 function grpControls(key,searching){
   var g=gview(key)==="divisi";
   return '<div class="seg" role="group" aria-label="Tampilan"><button data-gview="'+key+':divisi" aria-pressed="'+g+'">Per divisi</button><button data-gview="'+key+':semua" aria-pressed="'+(!g)+'">Semua</button></div>'+
-    (g&&!searching?'<button class="btn btn-sm" data-gall="'+key+':open">Buka semua</button><button class="btn btn-sm" data-gall="'+key+':close">Tutup semua</button>':'');
+    (g&&!searching?'<button class="btn btn-sm" data-gall="'+key+':open">Buka semua</button><button class="btn btn-sm" data-gall="'+key+':close">Tutup semua</button>':'')+posReset(key);
 }
+function posReset(key){var st=ui.sort[key];return st&&st.key!=="posisi"&&(key==="saldo"||key==="karyawan")?'<button class="btn btn-sm" data-sort-pos="'+key+'" title="Manager paling atas di setiap divisi">↺ Urut jabatan</button>':''}
 
 /* ================= Input cuti ================= */
 function newDraft(empId,kind){return {empId:empId||"",type:kind==="izin"?"sakit":"tahunan",submitted:todayIso(),start:"",end:"",days:"",half:false,status:"approved",approver:"",approvedAt:todayIso(),note:"",t1:"",t2:"",detail:""}}
@@ -1549,7 +1591,7 @@ function empPickerHTML(list,cur,id,attr,deptId){
   return '<div class="field"><label for="'+deptId+'">Divisi</label><select id="'+deptId+'" data-pick-dept="1"><option value="">Semua divisi ('+list.length+')</option>'+
       names.map(function(g){return '<option value="'+esc(g)+'"'+(pd===g?" selected":"")+'>'+esc(g)+' ('+groups[g].length+')</option>'}).join("")+'</select></div>'+
     '<div class="field"><label for="'+id+'">Karyawan</label><select id="'+id+'" '+attr+'><option value="">Pilih karyawan ('+cnt+')</option>'+
-      shown.map(function(g){var opts=groups[g].slice().sort(function(a,b){return a.name.localeCompare(b.name,"id")}).map(function(e){return '<option value="'+esc(e.id)+'"'+(cur===e.id?" selected":"")+'>'+esc(e.name)+(e.title?' · '+esc(e.title):'')+'</option>'}).join("");
+      shown.map(function(g){var opts=groups[g].slice().sort(byPos).map(function(e){return '<option value="'+esc(e.id)+'"'+(cur===e.id?" selected":"")+'>'+esc(e.name)+(e.title?' · '+esc(e.title):'')+'</option>'}).join("");
         return pd?opts:'<optgroup label="'+esc(g)+'">'+opts+'</optgroup>'}).join("")+'</select></div>';
 }
 
@@ -1632,24 +1674,25 @@ function viewRiwayat(){
       '<select id="dept" aria-label="Filter divisi"><option value="">Semua divisi</option>'+depts().map(function(d){return '<option'+(ui.dept===d?" selected":"")+'>'+esc(d)+'</option>'}).join("")+'</select>'+
       ((ui.fStatus||ui.fType||ui.dept||ui.q)?'<button class="btn btn-sm" data-act="clear-filters">Hapus filter</button>':'')+grpControls("riwayat",!!q)+'</div>'+
     '<p class="sub" id="rw-sum" style="margin:-4px 0 10px">'+rows.length+' data · '+fNum(rows.reduce(function(a,l){return a+(+l.days||0)},0))+' hari</p>'+
-    '<div class="list scroll"><table><thead><tr>'+markTh("riwayat",visIds)+'<th class="no">No.</th>'+th("riwayat","submitted","Diajukan")+th("riwayat","name","Karyawan")+th("riwayat","type","Jenis")+th("riwayat","start","Tanggal")+th("riwayat","days","Hari","num")+th("riwayat","status","Status")+th("riwayat","approver","Diputuskan oleh")+'<th>Catatan</th><th></th></tr></thead><tbody>'+
+    '<div class="list scroll"><table><thead><tr>'+markTh("riwayat",visIds)+'<th class="no">No.</th>'+th("riwayat","submitted","Diajukan")+th("riwayat","name","Karyawan")+th("riwayat","type","Jenis")+th("riwayat","start","Tanggal")+th("riwayat","days","Hari","num")+th("riwayat","status","Status")+th("riwayat","approver","Diputuskan oleh")+'<th>Catatan</th><th>Bukti</th><th></th></tr></thead><tbody>'+
     (function(){
       var rowFn=function(l,i){var e=emp(l.empId);return '<tr'+markRow("riwayat",l.id)+'>'+markTd("riwayat",l.id)+noTd(i)+'<td style="white-space:nowrap">'+submittedHTML(l)+'</td>'+
       '<td><button class="link" data-emp="'+esc(l.empId)+'">'+esc(empName(l.empId))+'</button><div class="s">'+esc(e?e.dept||"":"")+'</div></td>'+
-      '<td>'+esc(TYPES[l.type].label)+attachBtn(l)+'</td><td>'+whenText(l)+'</td><td class="num">'+daysCell(l)+'</td>'+
+      '<td>'+esc(TYPES[l.type].label)+'</td><td>'+whenText(l)+'</td><td class="num">'+daysCell(l)+'</td>'+
       '<td>'+chipT(l)+'</td>'+
       '<td>'+decidedBy(l)+'</td>'+
       '<td class="note-cell"'+(l.note?' title="'+esc(l.note)+'"':'')+'>'+(l.note?'<span class="note-clamp">'+esc(l.note)+'</span>':'<span style="color:var(--ink-2)">–</span>')+'</td>'+
+      '<td class="att-cell">'+(l.attach?'<button type="button" class="att-pill" data-attach="'+esc(l.id)+'" title="Lihat foto bukti">📎 Lihat</button>':'<span style="color:var(--ink-2)">–</span>')+'</td>'+
       '<td class="act-cell"><div class="act-grid">'+(l.status==="pending"?'<button class="btn btn-sm btn-primary" data-decide="approved" data-id="'+esc(l.id)+'">Setujui</button> <button class="btn btn-sm" data-decide="rejected" data-id="'+esc(l.id)+'">Tolak</button> ':'')+'<button class="btn btn-sm" data-edit-leave="'+esc(l.id)+'">Ubah</button>'+(isIt?' <button class="btn btn-sm btn-danger" data-del-leave="'+esc(l.id)+'">Hapus</button>':'')+'</div></td></tr>'};
       if(!rows.length)return null;
       if(gview("riwayat")!=="divisi")return rows.map(rowFn).join("");
-      var gb=grpBody("riwayat",rows,function(l){var e=emp(l.empId);return e?e.dept:""},rowFn,isIt?11:10,function(arr){
+      var gb=grpBody("riwayat",rows,function(l){var e=emp(l.empId);return e?e.dept:""},rowFn,isIt?12:11,function(arr){
         var d=0,pn=0;arr.forEach(function(l){d+=+l.days||0;if(isPend(l.status))pn++});
         return arr.length+' data · '+fNum(r1(d))+' hari'+(pn?' · '+pn+' menunggu':'');
       },!!q);
       return gb.html;
     })()||(
-      '<tr><td colspan="11"><div class="empty">Belum ada data cuti di tahun '+y+' yang cocok dengan pencarian atau filter.</div></td></tr>')+
+      '<tr><td colspan="12"><div class="empty">Belum ada data cuti di tahun '+y+' yang cocok dengan pencarian atau filter.</div></td></tr>')+
     '</tbody></table></div>';
 }
 
@@ -1688,7 +1731,7 @@ async function delMarks(t){
 /* ================= Data karyawan ================= */
 function viewKaryawan(){
   var list=state.employees.slice().sort(function(a,b){return ((b.active!==false)-(a.active!==false))||byName(a,b)});
-  list=sortBy(list,"karyawan",function(e,k){return k==="name"?e.name:k==="empNo"?(e.empNo||""):k==="dept"?(e.dept||""):k==="title"?(e.title||""):k==="quota"?(+e.quota||0):k==="opening"?(+((e.openingUsed||{})[ui.year]||0)):(e.active===false?1:0)},function(e){return e.name});
+  list=sortBy(list,"karyawan",function(e,k){return k==="posisi"?titleRank(e.title):k==="name"?e.name:k==="empNo"?(e.empNo||""):k==="dept"?(e.dept||""):k==="title"?(e.title||""):k==="quota"?(+e.quota||0):k==="opening"?(+((e.openingUsed||{})[ui.year]||0)):(e.active===false?1:0)},function(e){return e.name});
   pruneMarks("karyawan",state.employees.map(function(e){return e.id}));
   var q=(ui.kq||"").trim().toLowerCase();
   if(q)list=list.filter(function(e){return [e.name,e.empNo,e.dept,e.title].join(" ").toLowerCase().indexOf(q)>-1||((userOfEmp(e.id)||{}).username||"").indexOf(q)>-1});
@@ -1714,10 +1757,10 @@ function viewKaryawan(){
   }
   var nDept={};state.employees.forEach(function(e){nDept[e.dept||"(Tanpa divisi)"]=1});
   return '<div class="page-head"><div><h1>Data karyawan</h1><p>Kuota cuti per karyawan dan cuti yang sudah terpakai sebelum mulai dicatat di aplikasi ini.</p></div>'+
-    '<div class="actions">'+(state.employees.length?'':'<button class="btn" data-act="load-sample">Isi data contoh</button>')+'<button class="btn" data-act="paste-emp">Tempel dari Excel</button><button class="btn btn-primary" data-act="add-emp">Tambah karyawan</button></div></div>'+
+    '<div class="actions">'+(state.employees.length?'':'<button class="btn" data-act="load-sample">Isi data contoh</button>')+'<button class="btn" data-act="paste-emp">Impor dari Excel</button><button class="btn btn-primary" data-act="add-emp">Tambah karyawan</button></div></div>'+
     '<div class="filters" style="align-items:center"><input id="kq" type="search" placeholder="Cari nama, divisi, jabatan, atau username" value="'+esc(ui.kq||"")+'" aria-label="Cari karyawan">'+
       '<div class="seg" role="group" aria-label="Tampilan"><button data-emp-view="divisi" aria-pressed="'+grouped+'">Per divisi</button><button data-emp-view="semua" aria-pressed="'+(!grouped)+'">Semua</button></div>'+
-      (grouped&&!q?'<button class="btn btn-sm" data-act="grp-all-open">Buka semua</button><button class="btn btn-sm" data-act="grp-all-close">Tutup semua</button>':'')+
+      (grouped&&!q?'<button class="btn btn-sm" data-act="grp-all-open">Buka semua</button><button class="btn btn-sm" data-act="grp-all-close">Tutup semua</button>':'')+posReset("karyawan")+
       '<span class="sub" style="margin-left:auto">'+state.employees.length+' karyawan · '+Object.keys(nDept).length+' divisi</span></div>'+
     markBar("karyawan")+
     '<div class="list scroll"><table><thead><tr>'+markTh("karyawan",visible.filter(function(e){return !empBlocked(e)}).map(function(e){return e.id}))+'<th class="no">No.</th>'+th("karyawan","name","Nama")+th("karyawan","empNo","No. Kary.")+th("karyawan","dept","Divisi")+th("karyawan","title","Jabatan")+th("karyawan","quota","Kuota","num")+th("karyawan","opening","Terpakai awal "+ui.year,"num")+th("karyawan","status","Status")+'<th>Akun login</th>'+'<th></th></tr></thead><tbody>'+
@@ -1760,37 +1803,60 @@ async function deleteEmp(){
   try{await run("deleteEmployee",[id],e.name+" dihapus");dlg.close()}catch(x){err.textContent=x.message}
 }
 function openPaste(){
-  dlg.innerHTML='<div class="dlg-head"><div><h2 id="dlg-title">Tempel data karyawan dari Excel</h2><div class="s">Cara cepat memasukkan banyak karyawan sekaligus.</div></div><button class="x" data-act="close" aria-label="Tutup">×</button></div>'+
-  '<div class="dlg-body"><p class="sub">Di Excel atau Google Sheets, siapkan kolom dengan urutan <b>Nama | Divisi | Jabatan | Kuota | No. karyawan</b> (dua kolom terakhir boleh kosong; kuota kosong dianggap 12). Blok barisnya, salin (Ctrl+C), lalu tempel (Ctrl+V) di bawah.</p>'+
-  '<div class="field"><label for="p-text">Data karyawan</label><textarea id="p-text" style="min-height:180px;font-family:ui-monospace,Consolas,monospace;font-size:13px"></textarea></div>'+
-  '<div id="p-preview" class="sub" style="margin-top:10px"></div><div class="err" id="p-err" role="alert"></div>'+
-  '<div class="form-actions"><button class="btn" data-act="close">Batal</button><button class="btn btn-primary" data-act="do-paste" id="p-btn">Simpan semua</button></div></div>';
+  dlg.innerHTML='<div class="dlg-head"><div><h2 id="dlg-title">Impor data karyawan</h2><div class="s">Tambah karyawan baru sekaligus perbarui No. karyawan, divisi, dan jabatan yang lama.</div></div><button class="x" data-act="close" aria-label="Tutup">×</button></div>'+
+  '<div class="dlg-body"><p class="sub">Kolom berurutan <b>Nama | Divisi | Jabatan | Kuota | No. karyawan</b> (kuota kosong dianggap 12). Pilih file Excel, atau salin baris dari Excel/Google Sheets lalu tempel di bawah.</p>'+
+  '<div class="field"><label for="p-file">File Excel <span class="opt-note">(opsional)</span></label><input type="file" id="p-file" accept=".xlsx,.xls,.csv"></div>'+
+  '<div class="field"><label for="p-text">Data karyawan</label><textarea id="p-text" style="min-height:160px;font-family:ui-monospace,Consolas,monospace;font-size:13px"></textarea></div>'+
+  '<div id="p-preview" class="imp-prev" aria-live="polite"></div><div class="err" id="p-err" role="alert"></div>'+
+  '<div class="form-actions"><button class="btn" data-act="close">Batal</button><button class="btn btn-primary" data-act="do-paste" id="p-btn">Simpan</button></div></div>';
   if(!dlg.open)dlg.showModal();
   document.getElementById("p-text").focus();
 }
+function normName(v){return String(v||"").toLowerCase().replace(/\s+/g," ").trim()}
+/* Baca baris tempelan; tandai baru / diperbarui / sama (dicocokkan lewat No. karyawan, lalu nama) */
 function parsePaste(text){
-  var out=[],skipped=[];
-  String(text||"").split(/\r?\n/).forEach(function(line,i){
+  var rows=[],seen={},byNo={},byNm={};
+  state.employees.forEach(function(e){if(e.empNo)byNo[String(e.empNo).toLowerCase()]=e;byNm[normName(e.name)]=e});
+  String(text||"").split(/\r?\n/).forEach(function(line){
     if(!line.trim())return;
-    var c=(line.indexOf("\t")>-1?line.split("\t"):line.split(/[;,]/)).map(function(x){return x.trim()});
-    if(i===0&&/^nama$/i.test(c[0]))return;
-    var name=c[0];if(!name)return;
-    var quota=c[3]?r1(String(c[3]).replace(",",".")):12;if(!(quota>=0&&quota<=365))quota=12;
-    var dup=state.employees.some(function(x){return x.name.toLowerCase()===name.toLowerCase()})||out.some(function(x){return x.name.toLowerCase()===name.toLowerCase()});
-    if(dup){skipped.push(name);return}
-    out.push({name:name,dept:c[1]||"",title:c[2]||"",quota:quota,empNo:c[4]||""});
+    var c=(line.indexOf("\t")>-1?line.split("\t"):line.split(/;|,(?=\s*\S)/)).map(function(x){return x.trim()});
+    if(/^nama$/i.test(c[0]))return;
+    var name=(c[0]||"").replace(/\s+/g," ");if(!name||seen[normName(name)])return;seen[normName(name)]=1;
+    var no=(c[4]||"").trim();if(no==="-")no="";
+    var quota=c[3]!==undefined&&c[3]!==""?r1(String(c[3]).replace(",",".")):12;if(!(quota>=0&&quota<=365))quota=12;
+    var o={name:name,dept:c[1]||"",title:c[2]||"",quota:quota,empNo:no};
+    var ex=(no&&byNo[no.toLowerCase()])||byNm[normName(name)];
+    if(!ex)o.st="new";
+    else{var ch=[];if(no&&String(ex.empNo||"")!==no)ch.push("No. karyawan");if(o.dept&&(ex.dept||"")!==o.dept)ch.push("divisi "+(ex.dept||"–")+" → "+o.dept);if(o.title&&(ex.title||"")!==o.title)ch.push("jabatan");
+      o.st=ch.length?"upd":"same";o.ch=ch;o.old=ex.name}
+    rows.push(o);
   });
-  return {rows:out,skipped:skipped};
+  return {rows:rows,added:rows.filter(function(r){return r.st==="new"}),updated:rows.filter(function(r){return r.st==="upd"}),same:rows.filter(function(r){return r.st==="same"})};
+}
+function pastePreview(){
+  var t=document.getElementById("p-text"),el=document.getElementById("p-preview");if(!t||!el)return;
+  var p=parsePaste(t.value);if(!p.rows.length){el.innerHTML="";return}
+  var li=function(arr,fn){return arr.slice(0,200).map(fn).join("")};
+  el.innerHTML='<div class="imp-sum"><span class="chip st-ok">'+p.added.length+' baru</span><span class="chip st-wait">'+p.updated.length+' diperbarui</span><span class="chip st-off">'+p.same.length+' tidak berubah</span></div>'+
+    (p.added.length?'<details open><summary>Karyawan baru ('+p.added.length+')</summary><ul>'+li(p.added,function(r){return '<li><b>'+esc(r.name)+'</b> · '+esc(r.dept||"–")+' · '+esc(r.title||"–")+(r.empNo?' · '+esc(r.empNo):'')+'</li>'})+'</ul></details>':'')+
+    (p.updated.length?'<details><summary>Diperbarui ('+p.updated.length+')</summary><ul>'+li(p.updated,function(r){return '<li><b>'+esc(r.name)+'</b>: '+esc(r.ch.join(", "))+'</li>'})+'</ul></details>':'')+
+    (p.added.length?'<p class="sub" style="margin:8px 0 0">Periksa daftar <b>Karyawan baru</b>: bila ada nama yang sebenarnya sudah terdaftar dengan ejaan berbeda, samakan dulu namanya agar tidak tercatat dua kali.</p>':'');
+}
+async function readExcelFile(f){
+  var X=await loadXlsx(),buf=await f.arrayBuffer(),wb=X.read(buf,{type:"array"}),ws=wb.Sheets[wb.SheetNames[0]];
+  var rows=X.utils.sheet_to_json(ws,{header:1,raw:false,defval:""});
+  return rows.filter(function(r){return r.some(function(v){return String(v).trim()})}).map(function(r){return r.slice(0,5).map(function(v){return String(v).replace(/[\t\r\n]+/g," ").trim()}).join("\t")}).join("\n");
 }
 async function doPaste(){
   var p=parsePaste(document.getElementById("p-text").value),err=document.getElementById("p-err"),btn=document.getElementById("p-btn");
-  if(!p.rows.length){err.textContent=p.skipped.length?"Semua nama sudah ada di daftar karyawan.":"Belum ada data yang bisa dibaca. Tempel baris dari Excel terlebih dulu.";return}
+  if(!p.rows.length){err.textContent="Belum ada data yang bisa dibaca. Pilih file Excel atau tempel baris dari Excel terlebih dulu.";return}
+  if(!p.added.length&&!p.updated.length){err.textContent="Semua data sudah sama dengan daftar karyawan. Tidak ada yang perlu disimpan.";return}
   btn.disabled=true;btn.textContent="Menyimpan...";
-  try{await run("addEmployees",[p.rows],p.rows.length+" karyawan ditambahkan"+(p.skipped.length?", "+p.skipped.length+" nama dilewati karena sudah ada":""));dlg.close()}
-  catch(x){err.textContent=x.message;btn.disabled=false;btn.textContent="Simpan semua"}
+  try{var r=await run("importEmployees",[p.rows.filter(function(x){return x.st!=="same"}).map(function(x){return {name:x.name,dept:x.dept,title:x.title,quota:x.quota,empNo:x.empNo}})]);
+    var res=(r&&r.importResult)||{added:p.added.length,updated:p.updated.length};dlg.close();toast(res.added+" karyawan ditambahkan, "+res.updated+" diperbarui")}
+  catch(x){err.textContent=x.message;btn.disabled=false;btn.textContent="Simpan"}
 }
 
-/* ================= Hari libur ================= */
 /* ================= Lampiran bukti izin (foto) ================= */
 var ATTACH_TYPES=["iz_telat","iz_telatpulang","sakit"];
 function attachFieldHTML(o,px){
@@ -1812,7 +1878,7 @@ function compressImage(file){
       var d=c.toDataURL("image/jpeg",0.82);if(d.length>6.5*1024*1024){rej(new Error("Gambar masih terlalu besar setelah diperkecil."));return}res(d)};
     img.onerror=function(){URL.revokeObjectURL(u);rej(new Error("Gambar tidak bisa dibaca. Coba foto lain."))};img.src=u});
 }
-function attachBtn(l){return l.attach?' <button type="button" class="att-btn" data-attach="'+esc(l.id)+'" title="Lihat lampiran bukti" aria-label="Lihat lampiran bukti">📎</button>':''}
+function attachBtn(l){return l.attach?'<div><button type="button" class="att-pill" data-attach="'+esc(l.id)+'" title="Lihat foto bukti">📎 Lihat bukti</button></div>':''}
 async function openAttachment(id){
   var l=state.leaves.concat(state.team?state.team.leaves:[]).find(function(x){return x.id===id});
   setBusy(true);
@@ -1859,7 +1925,7 @@ function buildReport(){
   if(r.mode==="tahun"){from=y+"-01-01";to=y+"-12-31";period="Tahun "+y}
   else{from=y+"-"+pad(r.month)+"-01";to=iso(new Date(y,r.month,0));period=MONTHS_ID[r.month-1]+" "+y}
   var rq=String(r.q||"").trim().toLowerCase();
-  var emps=state.employees.filter(function(e){return e.active!==false&&(!r.dept||e.dept===r.dept)&&(!rq||[e.name,e.dept,e.title,e.empNo].join(" ").toLowerCase().indexOf(rq)>-1)}).sort(function(a,b){return (a.dept||"").localeCompare(b.dept||"","id")||byName(a,b)});
+  var emps=state.employees.filter(function(e){return e.active!==false&&(!r.dept||e.dept===r.dept)&&(!rq||[e.name,e.dept,e.title,e.empNo].join(" ").toLowerCase().indexOf(rq)>-1)}).sort(function(a,b){return (a.dept||"").localeCompare(b.dept||"","id")||byPos(a,b)});
   var inP=function(l){return l.status==="approved"&&l.start>=from&&l.start<=to};
   var heads=["No.","Nama","Divisi","Cuti tahunan","Izin tidak masuk","Izin sakit","Lainnya","Di luar tanggungan","Total hari","Izin per jam (kali)","Sisa cuti tahunan "+y,"Unpaid Leave "+y];
   var tot=[0,0,0,0,0,0,0,0,0],rows=[],sub=null,subDept=null,multi=!r.dept&&new Set(emps.map(function(e){return e.dept||""})).size>1;
@@ -2067,6 +2133,7 @@ function viewMySlips(){
     ui.mySlips.map(function(s,i){return '<tr>'+noTd(i)+'<td>'+esc(periodLabel(s.period))+'</td><td class="num"><b>'+fRp(s.netto)+'</b></td><td class="act-cell"><button class="btn btn-sm" data-myslip="'+esc(s.period)+'">Lihat slip</button></td></tr>'}).join("")+'</tbody></table></div>';
 }
 
+/* ================= Hari libur ================= */
 function viewLibur(){
   var y=String(ui.year),list=state.holidays.filter(function(h){return h.date.slice(0,4)===y}).sort(function(a,b){return a.date<b.date?-1:1});
   list=sortBy(list,"libur",function(h,k){return k==="name"?h.name:h.date},function(h){return h.date});
@@ -2209,13 +2276,6 @@ function toggleEmpField(){
   if(nw){nw.hidden=!(isUser&&isNew);nw.style.display=isUser&&isNew?"":"none"}
   if(hint&&sel)hint.textContent=sel.value?"Akun memakai data karyawan ini.":"Data karyawan dibuat otomatis dari nama akun saat pertama kali login.";
 }
-/* Bila nama tampilan sama dengan karyawan yang belum punya akun, pilih otomatis */
-function autoMatchEmp(){
-  var sel=document.getElementById("u-emp"),nm=document.getElementById("u-name");if(!sel||!nm||sel.value!=="__new__")return;
-  var v=nm.value.trim().toLowerCase();if(!v)return;
-  var opt=[].slice.call(sel.options).find(function(o){return !o.disabled&&o.value&&o.value!=="__new__"&&o.textContent.trim().toLowerCase()===v});
-  if(opt){sel.value=opt.value;toggleEmpField();toast("Nama cocok dengan data karyawan yang sudah ada, otomatis dihubungkan")}
-}
 async function saveUser(){
   var orig=dlg.dataset.username||"",g=function(x){var el=document.getElementById(x);return el?el.value.trim():""},err=document.getElementById("u-err"),btn=document.getElementById("u-btn");
   var o={original:orig,username:g("u-username"),name:g("u-name"),email:g("u-email"),role:g("u-role"),empId:g("u-emp"),password:g("u-pass"),active:orig?document.getElementById("u-active").checked:true,
@@ -2284,7 +2344,8 @@ document.addEventListener("click",function(ev){
   if(ui.menu&&!(ev.target.closest&&ev.target.closest(".settings"))){ui.menu=false;document.body.classList.remove("menu-open");var mm=document.querySelector(".settings .menu");if(mm)mm.remove();var sb=document.querySelector('[data-act="settings"]');if(sb)sb.setAttribute("aria-expanded","false")}
 },true);
 document.addEventListener("click",function(ev){
-  var t=ev.target.closest("[data-sort],[data-act],[data-tab],[data-emp],[data-edit-emp],[data-edit-leave],[data-del-leave],[data-del-hol],[data-edit-user],[data-cancel-my],[data-decide],[data-dirview],[data-track],[data-libur-view],[data-cal-date],[data-grp],[data-emp-view],[data-rep-mode],[data-grpk],[data-gview],[data-gall],[data-paysub],[data-payedit],[data-payslip],[data-saledit],[data-otdel],[data-myslip],[data-module],[data-inkind],[data-iztype],[data-myiztype],[data-mykind],[data-mgrtab],[data-teamview],[data-attach]");if(!t)return;
+  var t=ev.target.closest("[data-sort],[data-act],[data-tab],[data-emp],[data-edit-emp],[data-edit-leave],[data-del-leave],[data-del-hol],[data-edit-user],[data-cancel-my],[data-decide],[data-dirview],[data-track],[data-libur-view],[data-cal-date],[data-grp],[data-emp-view],[data-rep-mode],[data-grpk],[data-gview],[data-gall],[data-paysub],[data-payedit],[data-payslip],[data-saledit],[data-otdel],[data-myslip],[data-module],[data-inkind],[data-iztype],[data-myiztype],[data-mykind],[data-mgrtab],[data-teamview],[data-attach],[data-sort-pos]");if(!t)return;
+  if(t.dataset.sortPos){ui.sort[t.dataset.sortPos]={key:"posisi",dir:"asc"};render();return}
   if(t.dataset.attach){openAttachment(t.dataset.attach);return}
   if(t.dataset.mgrtab){ui.mgrTab=t.dataset.mgrtab;render();return}
   if(t.dataset.teamview){ui.teamView=t.dataset.teamview;render();return}
@@ -2322,6 +2383,7 @@ document.addEventListener("click",function(ev){
   if(t.dataset.dirview){ui.dirView=t.dataset.dirview;render();return}
   if(t.dataset.cancelMy){var ml=state.leaves.find(function(x){return x.id===t.dataset.cancelMy});if(!ml)return;
     askConfirm({title:"Batalkan pengajuan?",message:TYPES[ml.type].label+", "+fRange(ml.start,ml.end),ok:"Batalkan pengajuan",cancel:"Kembali",danger:true}).then(function(ok){if(ok)run("cancelMyLeave",[ml.id],"Pengajuan dibatalkan").catch(function(x){toast(x.message)})});return}
+  if(t.dataset.decide&&dlg.open&&dlg.contains(t))dlg.close();
   if(t.dataset.decide){var dl2=state.leaves.concat(state.team?state.team.leaves:[]).find(function(x){return x.id===t.dataset.id});if(!dl2)return;
     var appr=t.dataset.decide==="approved",info=empName(dl2.empId)+" – "+TYPES[dl2.type].label+", "+whenText(dl2)+(isTime(dl2.type)?"":" ("+fNum(dl2.days)+" hari)")+(dl2.note?"\n\nKeterangan: "+dl2.note:"");
     askConfirm(appr?{title:"Setujui pengajuan?",message:info,ok:"Setujui"}:{title:"Tolak pengajuan?",message:info,input:"Alasan penolakan (terlihat oleh karyawan)",inputRequired:true,ok:"Tolak",danger:true})
@@ -2439,7 +2501,9 @@ function onField(ev){
     updateMyCalc();return}
   if(ev.type==="change"&&t.dataset&&t.dataset.mark&&t.dataset.markT){var mm=mk(t.dataset.markT);if(t.checked)mm[t.dataset.mark]=1;else delete mm[t.dataset.mark];render();return}
   if(ev.type==="change"&&t.dataset&&t.dataset.markall){var tt=t.dataset.markall,m2=mk(tt);[].slice.call(document.querySelectorAll('[data-mark-t="'+tt+'"]')).forEach(function(c){if(c.disabled)return;if(t.checked)m2[c.dataset.mark]=1;else delete m2[c.dataset.mark]});render();return}
-  if(t.id==="p-text"){var p=parsePaste(t.value);document.getElementById("p-preview").textContent=p.rows.length?p.rows.length+" karyawan siap disimpan"+(p.skipped.length?", "+p.skipped.length+" dilewati karena namanya sudah ada.":"."):"";return}
+  if(t.id==="p-text"){pastePreview();return}
+  if(t.id==="p-file"){if(ev.type!=="change")return;var pf=t.files&&t.files[0];if(!pf)return;setBusy(true);
+    readExcelFile(pf).then(function(txt){document.getElementById("p-text").value=txt;pastePreview()}).catch(function(e){toast("File tidak bisa dibaca: "+(e.message||e))}).then(function(){setBusy(false)});return}
   if(ev.type==="input"&&t.id==="q"){ui.q=t.value;render();return}
   if(ev.type==="input"&&t.id==="kq"){ui.kq=t.value;render();return}
   if(ev.type==="input"&&t.id==="rep-q"){ui.rep.q=t.value;render();return}
@@ -2462,8 +2526,16 @@ setInterval(function(){if(me&&!dlg.open&&!ui.myForm&&ui.tab!=="input"&&document.
 /* ================= Mulai ================= */
 (async function start(){
   if(!token){renderLogin();return}
+  var snap=loadSnap();
+  if(snap){   // tampil seketika dari data terakhir, lalu segarkan diam-diam
+    try{apply(snap);ui.year=+todayIso().slice(0,4);render()}catch(e){snap=null}
+    if(snap){try{setBusy(true);apply(await call("getData",token));render();if(me.mustChange)openPassword(true);else handleDeepLink();flushMailSoon()}
+      catch(e){forceLogout(e.message==="Sesi berakhir."?"Sesi Anda sudah berakhir. Silakan masuk lagi.":"")}
+      finally{setBusy(false)}
+      return}
+  }
   app.innerHTML='<div class="loading" role="status"><span class="woori-icon" aria-hidden="true"></span><span class="sr-only">Memuat data</span></div>';
-  try{setBusy(true);apply(await call("getData",token));ui.year=+todayIso().slice(0,4);render();if(me.mustChange)openPassword(true)}
+  try{setBusy(true);apply(await call("getData",token));ui.year=+todayIso().slice(0,4);render();if(me.mustChange)openPassword(true);else handleDeepLink()}
   catch(e){forceLogout(e.message==="Sesi berakhir."?"Sesi Anda sudah berakhir. Silakan masuk lagi.":"")}
   finally{setBusy(false)}
 })();
