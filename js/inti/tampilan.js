@@ -137,6 +137,13 @@ function clockParts(){
   var date=d.toLocaleDateString(LOCALE,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   return {time:time,date:date};
 }
+/* Ukur tinggi bar atas agar menu tab bisa terkunci tepat di bawahnya */
+function watchBar(){
+  var b=document.querySelector(".bar");if(!b)return;
+  var set=function(){document.documentElement.style.setProperty("--bar-h",b.offsetHeight+"px")};set();
+  if(window.ResizeObserver){if(watchBar.ro)watchBar.ro.disconnect();watchBar.ro=new ResizeObserver(set);watchBar.ro.observe(b)}
+  if(!watchBar.on){watchBar.on=1;var tick=0;window.addEventListener("scroll",function(){if(tick)return;tick=1;requestAnimationFrame(function(){tick=0;document.documentElement.classList.toggle("scrolled",window.scrollY>40)})},{passive:true})}
+}
 function clockHTML(){var c=clockParts();return '<div class="clock" id="clock" aria-live="off"><b id="clock-time">'+esc(c.time)+'</b><span id="clock-date">'+esc(c.date)+'</span></div>'}
 setInterval(function(){
   if(me&&ui.tab==="pengguna"&&!unlocked()&&!(me.role==="payroll")&&!dlg.open){ui.tab="saldo";render();toast("Halaman Pengguna dikunci kembali")}
@@ -170,6 +177,7 @@ function render(){
   updateAlert();
   document.body.classList.toggle("menu-open",!!ui.menu);
   syncBusy();
+  watchBar();
   fitMenu();if(ui.menu){requestAnimationFrame(fitMenu);setTimeout(fitMenu,60)}   // ulangi setelah teks diterjemahkan
   if(aid){var el=document.getElementById(aid);if(el&&el!==document.body){el.focus();if(sel)try{el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
 }
